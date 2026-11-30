@@ -1,44 +1,36 @@
-# Space Invaders
+# Brutus contre l'Invasion
 
-Un clone de Space Invaders développé avec Next.js, React et TypeScript, avec une boucle de jeu maison (pas de moteur de jeu externe).
+Un shoot'em up dans l'univers **Chats contre Chiens** : les chats de Duc Moustache descendent sur le jardin, rangée après rangée. Brutus défend sa niche à coups d'os.
 
-![Aperçu du jeu](public/screenshots/SpaceInvaders.png)
-
-🎮 **[Jouer à la démo](https://space-invaders-tau-seven.vercel.app/)**
+![Aperçu du jeu](public/screenshots/apercu.png)
 
 ## Contrôles
 
-- **← / →** : déplacer le vaisseau
-- **Espace** : tirer
+- **← / →** ou **Q / D** : déplacer Brutus
+- **Espace / ↑** : lancer un os
+- **Mobile** : glisser le doigt pour bouger, le tir est automatique
+- **P / Échap** : pause · **M** : couper le son
 
-## Fonctionnalités
+## Ce qu'il y a dedans
 
-- Boucle de jeu à 60 FPS (`requestAnimationFrame`)
-- Vagues d'ennemis infinies, avec difficulté progressive
-- 3 classes d'ennemis avec vitesse et valeur en points croissantes : Normal (10 pts), Rapide (20 pts), Ultra-rapide (40 pts)
-- Détection de collisions (tirs joueur/ennemis, ennemis/joueur)
-- Gestion d'état via hooks React (`useState`, `useRef`) pour séparer le rendu du calcul de jeu
+- 5 rangées de chats (10 à 40 points) qui accélèrent quand leurs rangs se vident, avec le « tic-tac » de marche qui s'emballe
+- Cartons de déménagement destructibles pixel par pixel
+- Capitaine Coco qui traverse le ciel (points mystère)
+- Bonus : double os, rafale, collier bouclier, vie
+- Toutes les 5 vagues, combat contre **l'Aspirateur** : tirs en éventail et aspiration qui attire Brutus
 
-## Stack technique
-
-- **Next.js** (App Router)
-- **React**
-- **TypeScript**
-- **Tailwind CSS**
-
-## Lancer le projet en local
+## Lancer le projet
 
 ```bash
-git clone https://github.com/PierreBoudraa/space-invaders.git
-cd space-invaders
 npm install
 npm run dev
 ```
 
-Ouvre [http://localhost:3000](http://localhost:3000) dans ton navigateur.
+## Technique
 
-## Ce que ce projet démontre
+Next.js + TypeScript, rendu Canvas 2D, boucle à pas fixe à 120 Hz (`requestAnimationFrame`), sons synthétisés en Web Audio. Moteur partagé dans `app/engine`.
 
-- Gestion d'une boucle de jeu performante en React (éviter les re-renders inutiles à chaque frame en combinant `useRef` pour l'état du jeu et `useState` pour ce qui doit déclencher un rendu)
-- Logique de collision et de spawn d'ennemis
-- Structuration d'un projet Next.js/TypeScript
+## Crédits
+
+- Personnages : planches « Chats contre Chiens » (dossier `dessins`), découpées en sprites dans `public/art`.
+- Police : Luckiest Guy, Astigmatic — licence Apache 2.0 (`public/fonts/LuckiestGuy-LICENSE.txt`).
